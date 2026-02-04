@@ -20,20 +20,25 @@ const ValentineCard = ({ onAccept }) => {
   const [isMuted, setIsMuted] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
 
+  // 🎯 Responsive padding for NO jumps
   const getRandomPosition = () => {
-    const padding = 40;
+    const padding = window.innerWidth < 640 ? 20 : 40;
 
     if (cardRef.current) {
       const rect = cardRef.current.getBoundingClientRect();
+
       const x = Math.random() * (rect.width - padding * 2) + padding;
       const y = Math.random() * (rect.height - padding * 2) + padding;
+
       return { x, y };
     }
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+
     const x = Math.random() * (vw - padding * 2) + padding;
     const y = Math.random() * (vh - padding * 2) + padding;
+
     return { x, y };
   };
 
@@ -135,6 +140,7 @@ const ValentineCard = ({ onAccept }) => {
         </div>
 
         <h1 className="title">Shemi, will you be my valentine?</h1>
+
         <p className="subtitle">
           Pretty please? I brought a kitty just for you. 🐾
         </p>
@@ -156,8 +162,6 @@ const ValentineCard = ({ onAccept }) => {
               left: `${noPos.x}px`,
               top: `${noPos.y}px`,
               opacity: initialized ? 1 : 0,
-
-              // ⚡ Fast dodge
               transition: "left 0.12s ease-out, top 0.12s ease-out",
             }}
             onMouseEnter={handleNoAttempt}
